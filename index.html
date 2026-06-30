@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="David Mwaura - Python Developer & Full-Stack Developer from Kenya. Specializing in Python, JavaScript, and modern web applications.">
+  <meta name="keywords" content="David Mwaura, Full-Stack Developer, Python Developer, Kenya, Web Developer, Portfolio">
+  <meta name="author" content="David Mwaura">
+  <meta property="og:title" content="David Mwaura | Full-Stack Developer">
+  <meta property="og:description" content="Full-Stack Developer from Kenya building modern web applications.">
+  <meta property="og:url" content="https://Davidhugu.github.io/portfolio">
+  <meta property="og:image" content="https://Davidhugu.github.io/portfolio/images/profile.jpg">
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="400">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="David Mwaura | Full-Stack Developer">
+  <meta name="twitter:description" content="Full-Stack Developer from Kenya building modern web applications.">
+  <meta name="twitter:image" content="https://Davidhugu.github.io/portfolio/images/profile.jpg">
+  <meta name="theme-color" content="#0f172a">
+  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233b82f6'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+
+  <title>David Mwaura | Full-Stack Developer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" id="skipLink">Skip to main content</a>
+  <div id="loader" class="loader" role="status" aria-label="Loading">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <div class="cursor cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <div id="scrollProgress" class="scroll-progress" role="progressbar" aria-label="Page scroll progress"></div>
+
+  <header class="navbar glass" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" aria-label="David Mwaura Home">DM<span class="dot">.</span></a>
+      <ul class="nav-links" id="navLinks" role="menubar">
+        <li role="none"><a href="#home" class="nav-link active" role="menuitem">Home</a></li>
+        <li role="none"><a href="#about" class="nav-link" role="menuitem">About</a></li>
+        <li role="none"><a href="#skills" class="nav-link" role="menuitem">Skills</a></li>
+        <li role="none"><a href="#projects" class="nav-link" role="menuitem">Projects</a></li>
+        <li role="none"><a href="#github" class="nav-link" role="menuitem">GitHub</a></li>
+        <li role="none"><a href="#services" class="nav-link" role="menuitem">Services</a></li>
+        <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="home" class="hero section" aria-label="Hero introduction">
+      <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <div class="hero-text reveal">
+          <p class="hero-greeting">Hi, I'm</p>
+          <h1 class="hero-name">David Mwaura</h1>
+          <div class="hero-typing-wrapper">
+            <span class="hero-typing-label">I'm a </span>
+            <span id="typedText" class="typed-text"></span>
+            <span class="typed-cursor" aria-hidden="true">|</span>
+          </div>
+          <p class="hero-description">
+            Python-focused Full-Stack Developer from Kenya, building modern web applications and solving real-world problems through elegant code.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fas fa-folder-open"></i> View Projects
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i class="fas fa-envelope"></i> Contact Me
+            </a>
+          </div>
+          <div class="hero-social">
+            <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/Davidhugu" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://twitter.com/Davidhugu" target="_blank" rel="noopener noreferrer" aria-label="Twitter Profile">
+              <i class="fab fa-x-twitter"></i>
+            </a>
+          </div>
+        </div>
+        <div class="hero-image reveal">
+          <img src="images/profile.jpg" alt="David Mwaura" class="profile-image">
+        </div>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-label="About me">
+      <div class="container">
+        <h2 class="section-title reveal">About <span class="accent">Me</span></h2>
+        <div class="about-content reveal">
+          <div class="about-image">
+            <img src="images/profile.jpg" alt="David Mwaura" class="about-image-src">
+          </div>
+          <div class="about-text">
+            <p>
+              I'm a passionate <strong>Full-Stack Developer</strong> from <strong>Kenya</strong> who enjoys building modern web applications, learning new technologies, and solving real-world problems through software.
+            </p>
+            <p>
+              With deep expertise in <strong>Python</strong> and <strong>JavaScript</strong>, I build everything from powerful backends to intuitive frontends. I'm deeply committed to open source, clean code, and crafting digital experiences that make a difference.
+            </p>
+            <p>
+              When I'm not coding, you'll find me exploring AI, contributing to open-source projects, or diving into the latest tech trends. I believe in continuous learning and the power of technology to transform lives.
+            </p>
+            <div class="about-stats">
+              <div class="stat">
+                <span class="stat-num" data-target="1">0</span><span class="stat-plus">+</span>
+                <span class="stat-label">Years Experience</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-target="10">0</span><span class="stat-plus">+</span>
+                <span class="stat-label">Projects Built</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" data-target="5">0</span><span class="stat-plus">+</span>
+                <span class="stat-label">Technologies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-label="Technical skills">
+      <div class="container">
+        <h2 class="section-title reveal">My <span class="accent">Skills</span></h2>
+        <div class="skills-grid">
+          <div class="skill-card glass reveal">
+            <div class="skill-icon" style="--skill-color: #3776AB;">
+              <i class="fab fa-python"></i>
+            </div>
+            <h3 class="skill-name">Python</h3>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="90"></div>
+            </div>
+          </div>
+
+          <div class="skill-card glass reveal">
+            <div class="skill-icon" style="--skill-color: #F7DF1E;">
+              <i class="fab fa-js"></i>
+            </div>
+            <h3 class="skill-name">JavaScript</h3>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="85"></div>
+            </div>
+          </div>
+          <div class="skill-card glass reveal">
+            <div class="skill-icon" style="--skill-color: #E34F26;">
+              <i class="fab fa-html5"></i>
+            </div>
+            <h3 class="skill-name">HTML5</h3>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-card glass reveal">
+            <div class="skill-icon" style="--skill-color: #1572B6;">
+              <i class="fab fa-css3-alt"></i>
+            </div>
+            <h3 class="skill-name">CSS3</h3>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="90"></div>
+            </div>
+          </div>
+          <div class="skill-card glass reveal">
+            <div class="skill-icon" style="--skill-color: #F05032;">
+              <i class="fab fa-git-alt"></i>
+            </div>
+            <h3 class="skill-name">Git</h3>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="85"></div>
+            </div>
+          </div>
+          <div class="skill-card glass reveal">
+            <div class="skill-icon" style="--skill-color: #181717;">
+              <i class="fab fa-github"></i>
+            </div>
+            <h3 class="skill-name">GitHub</h3>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="85"></div>
+            </div>
+          </div>
+          <div class="skill-card glass reveal">
+            <div class="skill-icon" style="--skill-color: #FCC624;">
+              <i class="fab fa-linux"></i>
+            </div>
+            <h3 class="skill-name">Linux</h3>
+            <div class="skill-bar">
+              <div class="skill-progress" data-width="75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-label="Projects">
+      <div class="container">
+        <h2 class="section-title reveal">Featured <span class="accent">Projects</span></h2>
+        <div class="projects-grid">
+          <article class="project-card glass reveal">
+            <div class="project-image" style="--project-gradient: linear-gradient(135deg, #0f172a, #1e3a5f);">
+              <span class="project-image-text">Car Dealership Website</span>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Car Dealership Website</h3>
+              <p class="project-desc">A responsive vehicle dealership website with modern UI and inventory management.</p>
+              <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" class="btn btn-small" aria-label="View source on GitHub"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="btn btn-small btn-primary" aria-label="View live demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card glass reveal">
+            <div class="project-image" style="--project-gradient: linear-gradient(135deg, #0f172a, #2d1b69);">
+              <span class="project-image-text">Grocery Management</span>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Grocery Management System</h3>
+              <p class="project-desc">A grocery inventory and sales management system.</p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>SQLite</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" class="btn btn-small" aria-label="View source on GitHub"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="btn btn-small btn-primary" aria-label="View live demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card glass reveal">
+            <div class="project-image" style="--project-gradient: linear-gradient(135deg, #0f172a, #1a3a2a);">
+              <span class="project-image-text">AI Chatbot</span>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">AI Chatbot</h3>
+              <p class="project-desc">An intelligent chatbot built with Python.</p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>AI</span>
+                <span>NLP</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" class="btn btn-small" aria-label="View source on GitHub"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="btn btn-small btn-primary" aria-label="View live demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card glass reveal">
+            <div class="project-image" style="--project-gradient: linear-gradient(135deg, #0f172a, #3b82f6);">
+              <span class="project-image-text">Portfolio Website</span>
+            </div>
+            <div class="project-info">
+              <h3 class="project-title">Portfolio Website</h3>
+              <p class="project-desc">My professional developer portfolio.</p>
+              <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" class="btn btn-small" aria-label="View source on GitHub"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="btn btn-small btn-primary" aria-label="View live demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="github" class="section" aria-label="GitHub statistics">
+      <div class="container">
+        <h2 class="section-title reveal">GitHub <span class="accent">Stats</span></h2>
+        <div class="github-content reveal">
+            <div class="github-stats">
+            <div class="github-card glass">
+              <img src="https://github-readme-stats.vercel.app/api?username=Davidhugu&show_icons=true&border_color=3b82f6&bg_color=1e293b&title_color=3b82f6&icon_color=38bdf8&text_color=ffffff" alt="David Mwaura's GitHub Stats" loading="lazy"
+                   data-dark-src="https://github-readme-stats.vercel.app/api?username=Davidhugu&show_icons=true&border_color=3b82f6&bg_color=1e293b&title_color=3b82f6&icon_color=38bdf8&text_color=ffffff"
+                   data-light-src="https://github-readme-stats.vercel.app/api?username=Davidhugu&show_icons=true&border_color=3b82f6&bg_color=f1f5f9&title_color=3b82f6&icon_color=38bdf8&text_color=1e293b">
+            </div>
+            <div class="github-card glass">
+              <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Davidhugu&layout=compact&border_color=3b82f6&bg_color=1e293b&title_color=3b82f6&text_color=ffffff" alt="Most Used Languages" loading="lazy"
+                   data-dark-src="https://github-readme-stats.vercel.app/api/top-langs/?username=Davidhugu&layout=compact&border_color=3b82f6&bg_color=1e293b&title_color=3b82f6&text_color=ffffff"
+                   data-light-src="https://github-readme-stats.vercel.app/api/top-langs/?username=Davidhugu&layout=compact&border_color=3b82f6&bg_color=f1f5f9&title_color=3b82f6&text_color=1e293b">
+            </div>
+            <div class="github-card glass">
+              <img src="https://github-readme-streak-stats.herokuapp.com/?user=Davidhugu&border=3b82f6&background=1e293b&stroke=38bdf8&ring=3b82f6&fire=38bdf8&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=3b82f6&sideLabels=94a3b8&dates=94a3b8" alt="GitHub Streak Stats" loading="lazy"
+                   data-dark-src="https://github-readme-streak-stats.herokuapp.com/?user=Davidhugu&border=3b82f6&background=1e293b&stroke=38bdf8&ring=3b82f6&fire=38bdf8&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=3b82f6&sideLabels=94a3b8&dates=94a3b8"
+                   data-light-src="https://github-readme-streak-stats.herokuapp.com/?user=Davidhugu&border=3b82f6&background=f1f5f9&stroke=38bdf8&ring=3b82f6&fire=38bdf8&currStreakNum=1e293b&sideNums=1e293b&currStreakLabel=3b82f6&sideLabels=475569&dates=475569">
+            </div>
+          </div>
+          <div class="github-cta">
+            <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <i class="fab fa-github"></i> View GitHub Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section" aria-label="Services">
+      <div class="container">
+        <h2 class="section-title reveal">Services <span class="accent">I Offer</span></h2>
+        <div class="services-grid">
+          <div class="service-card glass reveal">
+            <div class="service-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <h3 class="service-title">Web Development</h3>
+            <p class="service-desc">Full-stack web applications using modern technologies and best practices.</p>
+          </div>
+          <div class="service-card glass reveal">
+            <div class="service-icon">
+              <i class="fas fa-paint-brush"></i>
+            </div>
+            <h3 class="service-title">Frontend Development</h3>
+            <p class="service-desc">Responsive, accessible, and performant user interfaces.</p>
+          </div>
+          <div class="service-card glass reveal">
+            <div class="service-icon">
+              <i class="fas fa-server"></i>
+            </div>
+            <h3 class="service-title">Backend Development</h3>
+            <p class="service-desc">Scalable RESTful APIs and server-side architecture.</p>
+          </div>
+          <div class="service-card glass reveal">
+            <div class="service-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3 class="service-title">AI Applications</h3>
+            <p class="service-desc">Intelligent solutions powered by machine learning and NLP.</p>
+          </div>
+          <div class="service-card glass reveal">
+            <div class="service-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3 class="service-title">Website Maintenance</h3>
+            <p class="service-desc">Ongoing support, updates, and performance optimization.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-label="Contact me">
+      <div class="container">
+        <h2 class="section-title reveal">Get In <span class="accent">Touch</span></h2>
+        <div class="contact-content reveal">
+          <div class="contact-info">
+            <div class="contact-card glass">
+              <div class="contact-item">
+                <i class="fas fa-user"></i>
+                <div>
+                  <h4>Name</h4>
+                  <p>David Mwaura</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <h4>Email</h4>
+                  <a href="mailto:davidhugu2007@gmail.com">davidhugu2007@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fab fa-github"></i>
+                <div>
+                  <h4>GitHub</h4>
+                  <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer">github.com/Davidhugu</a>
+                </div>
+              </div>
+              <div class="contact-social">
+                <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:davidhugu2007@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+            <div class="map-container glass">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63820.83734576817!2d36.78842875651469!3d-1.285010396321679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10950d0f6d2b%3A0x5e0e84f18e55c8d!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2s!4v1700000000000" width="100%" height="250" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Nairobi, Kenya"></iframe>
+            </div>
+          </div>
+          <form id="contactForm" class="contact-form glass" novalidate>
+            <h3 class="form-title">Send Me a Message</h3>
+            <div class="form-group">
+              <input type="text" id="formName" name="name" placeholder="Your Name" required aria-label="Your name">
+            </div>
+            <div class="form-group">
+              <input type="email" id="formEmail" name="email" placeholder="Your Email" required aria-label="Your email">
+            </div>
+            <div class="form-group">
+              <input type="text" id="formSubject" name="subject" placeholder="Subject" aria-label="Message subject">
+            </div>
+            <div class="form-group">
+              <textarea id="formMessage" name="message" rows="5" placeholder="Your Message" required aria-label="Your message"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2026 David Mwaura. Built with HTML, CSS and JavaScript.</p>
+        <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top" title="Back to top">
+          <i class="fas fa-arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
