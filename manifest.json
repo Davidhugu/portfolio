@@ -1,0 +1,19 @@
+{
+  "name": "David Mwaura | Full-Stack Developer",
+  "short_name": "David Mwaura",
+  "description": "Full-Stack Developer portfolio of David Mwaura, building modern web applications with Python & JavaScript.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "images/profile.jpg",
+      "sizes": "400x400",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

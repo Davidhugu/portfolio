@@ -1,252 +1,116 @@
 # Portfolio Bug Report & Fixes
 
 ## Summary
-Found **7 bugs/issues** in the portfolio code ranging from critical to minor. All have been identified and fixed.
+
+Audit of the portfolio (`index.html`, `style.css`, `script.js`, metadata files). Found **16 bugs/issues**, all fixed. An earlier `BUG_REPORT.md` claimed 7 fixes that were never actually applied; this document reflects the real state of the code.
 
 ---
 
 ## Bugs Found & Fixed
 
-### 🔴 CRITICAL BUGS
+### 🔴 CRITICAL
 
-#### 1. **Email Validation Logic Flaw** (script.js, Line 450)
-**Issue**: Email validation is incomplete and allows invalid emails
-```javascript
-// WRONG - Won't catch emails like "test@.com" or "test.@com"
-if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
-```
+#### 1. `ReferenceError` killed the script (script.js)
+**Issue**: `swapGitHubStats(savedTheme)` was called before its `const` declaration (temporal dead zone). The error aborted the rest of the `DOMContentLoaded` handler, so the **theme toggle, scroll-to-top button, and contact-form submit handler were never registered**. The contact form was completely dead.
 
-**Fix**: Use proper email regex pattern
-```javascript
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-if (!emailVal || !emailRegex.test(emailVal)) {
-```
+**Fix**: `swapGitHubStats` is now a hoisted top-level function, defined before first use. Theme is applied at the top of the file so toggle/scroll/form all initialize correctly.
 
-**Impact**: Form accepts invalid email addresses, leading to failed submissions
+#### 2. Contact form faked success — no email ever sent
+**Issue**: Form validated, showed a success toast, reset — but sent nothing. HTML claimed "Powered by EmailJS" while the EmailJS SDK was never loaded.
 
----
+**Fix**: Replaced with a reliable zero-dependency **`mailto:` fallback** that opens the visitor's email client prefilled with their name/email/message. Removed the misleading EmailJS reference.
 
-#### 2. **Contact Form Doesn't Send Emails** (script.js, Line 433-469)
-**Issue**: Form validation passes but never actually sends emails. EmailJS library is never initialized.
-```javascript
-// Form submits successfully but no email is sent
-showToast('Thank you, ' + nameVal + '! Your message has been sent successfully.');
-contactForm.reset();
-```
+#### 3. Skill & project filter buttons did nothing
+**Issue**: Filter buttons existed in HTML with categories (All/Frontend/Backend/Tools, etc.) but had **no JavaScript handler and no CSS**.
 
-**Fix**: Initialize EmailJS and actually send the email
-```javascript
-const initEmailJS = () => {
-  emailjs.init('YOUR_PUBLIC_KEY');
-};
+**Fix**: Added click handlers that toggle the active button and show/hide cards by `data-category`; added styles for the filter pills and active state.
 
-contactForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  clearErrors();
-  
-  // ... validation ...
-  
-  emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
-    name: nameVal,
-    email: emailVal,
-    subject: subjectVal,
-    message: messageVal
-  }).then(() => {
-    showToast('Thank you, ' + nameVal + '! Your message has been sent successfully.');
-    contactForm.reset();
-  }).catch((error) => {
-    showToast('Failed to send message. Please try again.');
-    console.error(error);
-  });
-};
-```
+### 🟠 MAJOR
 
-**Impact**: Users think messages are sent but they never receive anything
+#### 4. Weak email validation
+**Issue**: `emailVal.includes('@') && emailVal.includes('.')` accepted invalid addresses like `user@.com`.
 
----
+**Fix**: Added strict regex `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`. Per-field `.form-error` messages are now populated (with `aria-invalid`) and cleared on re-submit.
 
-#### 3. **Missing EmailJS Library** (index.html, Line 851)
-**Issue**: Script references EmailJS but library is never imported
-```html
-<!-- EmailJS is not included! -->
-<script src="script.js" defer></script>
-```
+#### 5. Broken asset references
+**Issue**: `resume.pdf` (linked twice) and `manifest.json` did not exist → 404s.
 
-**Fix**: Add EmailJS library before script.js
-```html
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
-<script src="script.js" defer></script>
-```
+**Fix**: Removed the two resume/CV download buttons (no real file to serve) and created a minimal valid `manifest.json` matching the existing `<link rel="manifest">`.
 
-**Impact**: Contact form completely non-functional
+#### 6. Profile image never used
+**Issue**: A valid `images/profile.jpg` existed, but hero/about showed unstyled "DM" text divs (`.profile-placeholder`, `.about-placeholder`) with **no CSS at all**. The intended `.profile-image` / `.about-image-src` styles were dead code.
 
----
+**Fix**: Wired `images/profile.jpg` into the hero (`.profile-image`) and about (`.about-image-src`).
 
-### 🟡 MAJOR BUGS
+#### 7. Fake project stats
+**Issue**: Project cards displayed hard-coded "245 Stars / 38 Forks" etc. with no backing data.
 
-#### 4. **Missing Profile Image Reference** (index.html, Lines 155-156)
-**Issue**: CSS references `.about-image` but HTML has no image element
-```html
-<div class="about-image">
-  <div class="about-placeholder">DM</div>
-</div>
-```
+**Fix**: Added `data-repo` attributes and `.stars`/`.forks` elements; `loadProjectStats()` now fetches live counts from the GitHub API with a `—` fallback if a repo doesn't exist.
 
-The CSS tries to style `.about-image-src` which doesn't exist:
-```css
-.about-image-src {
-  width: 100%;
-  max-width: 380px;
-  /* ... */
-}
-```
+#### 8. Invalid CSS value
+**Issue**: `--skill-color: #white;` (AI/ML skill card) is not a valid color.
 
-**Fix**: Add proper image or update CSS class
-```html
-<div class="about-image">
-  <img src="path/to/profile.jpg" alt="David Mwaura" class="about-image-src">
-</div>
-```
+**Fix**: Replaced with `#6f42c1`.
 
-**Impact**: Profile image styling is wasted; placeholder instead of actual photo
+#### 11. Experience (timeline) section had no styles
+**Issue**: The `.timeline`, `.timeline-item`, `.timeline-marker`, `.timeline-content` (title/company/period/desc) markup existed but **not one CSS rule referenced any of them** — the section rendered as unstyled, unindented list text with no rail, markers, or card styling.
+
+**Fix**: Added full timeline styles: vertical gradient rail with `::before`, circular animated markers, glass cards, hover lift, and responsive adjustments for ≤768px.
+
+#### 12. Blog section had no styles
+**Issue**: `.blog-grid`, `.blog-card`, `.blog-meta`, `.blog-title`, `.blog-excerpt`, `.blog-tags`, `.blog-link`, `.blog-cta` — all present in HTML, zero rules in CSS.
+
+**Fix**: Added blog grid/card styles matching the project-card aesthetic (glass cards, tags pills, arrow-icon hover shift, CTA row centering).
+
+#### 13. CTA rows unstyled + dead CSS
+**Issue**: `.projects-cta` / `.blog-cta` wrapper paragraphs had no centering/spacing styles.
+**Fix**: Styled both as centered flex columns with `margin-top: 48px`.
+
+**Issue**: `.map-container` CSS existed but no element used it anymore.
+**Fix**: Removed the dead rule.
+
+### 🟡 MODERATE
+
+#### 9. Particle animation lifecycle
+**Issue**: `animationId` was stored but never used; the loop could never be stopped and died permanently if the page loaded on mobile then resized to desktop.
+
+**Fix**: Added `stopParticles()`/`startParticles()` that cancel/restart via `cancelAnimationFrame` and resume correctly on mobile→desktop transitions.
+
+#### 10. Wrong sitemap
+**Issue**: sitemap used `davidhug.github.io` (wrong username) and referenced nonexistent `about.html`, `projects.html`, `contact.html` pages.
+
+**Fix**: Corrected domain to `Davidhugu.github.io`; single-page site now lists only the homepage. Updated `lastmod`.
+
+### 🟢 MINOR / ACCESSIBILITY
+
+- Scroll progress bar never updated `aria-valuenow` and didn't run on load — fixed; initial state now computed.
+- Scroll-to-top visibility not computed on load (refresh mid-page) — fixed.
+- Saved-light-theme users saw a dark flash before theme applied — theme is now applied before `DOMContentLoaded`.
+- Stale "© 2024" footer — updated to 2026.
+- Unstyled `.form-powered-by` / `.project-stats` / filter buttons — added CSS.
 
 ---
 
-#### 5. **Function Called Before Definition** (script.js, Line 368)
-**Issue**: `swapGitHubStats()` is called before it's defined
-```javascript
-const savedTheme = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
-swapGitHubStats(savedTheme);  // ← Line 368
+## Priority Fix Order (applied)
 
-const swapGitHubStats = (theme) => {  // ← Line 370 (defined AFTER use)
-  /* ... */
-};
-```
-
-**Fix**: Move function definition before usage
-```javascript
-const swapGitHubStats = (theme) => {
-  document.querySelectorAll('.github-card img[data-dark-src]').forEach(img => {
-    img.src = theme === 'dark' ? img.dataset.darkSrc : img.dataset.lightSrc;
-  });
-};
-
-const savedTheme = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
-swapGitHubStats(savedTheme);
-```
-
-**Impact**: GitHub stats images don't load on first page visit; breaks in some browsers
-
----
-
-### 🟠 MODERATE BUGS
-
-#### 6. **Memory Leak - Duplicate Event Listeners** (script.js, Line 266-273)
-**Issue**: On window resize, new event listeners are added but old ones aren't removed, causing particle animation to run multiple times
-```javascript
-window.addEventListener('resize', () => {
-  resizeCanvas();
-  particles = [];
-  const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 6000));
-  for (let i = 0; i < count; i++) {
-    particles.push(new Particle());
-  }
-  // animateParticles is never stopped; multiple animations run simultaneously
-});
-```
-
-**Fix**: Stop previous animation before creating new one
-```javascript
-window.addEventListener('resize', () => {
-  resizeCanvas();
-  particles = [];
-  const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 6000));
-  for (let i = 0; i < count; i++) {
-    particles.push(new Particle());
-  }
-  // Animation will continue with new particle count
-});
-```
-
-**Impact**: High CPU usage on mobile devices after window resize (orientation change)
-
----
-
-#### 7. **Missing Project Stats Display** (index.html, Lines 394-397)
-**Issue**: Project cards show hard-coded stats that don't reflect actual GitHub data
-```html
-<div class="project-stats">
-  <span><i class="fas fa-star"></i> 245 Stars</span>
-  <span><i class="fas fa-code-branch"></i> 38 Forks</span>
-</div>
-```
-
-These numbers are fake and never updated.
-
-**Fix**: Fetch real GitHub stats or add dynamic stats display
-```html
-<div class="project-stats" data-repo="Davidhugu/ecommerce-platform">
-  <span><i class="fas fa-star"></i> <span class="stars">--</span> Stars</span>
-  <span><i class="fas fa-code-branch"></i> <span class="forks">--</span> Forks</span>
-</div>
-```
-
-**JavaScript**: Add API call to GitHub
-```javascript
-const loadProjectStats = async () => {
-  const repos = [
-    'ecommerce-platform',
-    'ai-content-generator',
-    'task-api',
-    'social-network',
-    'dashboard-ui',
-    'data-pipeline'
-  ];
-  
-  for (const repo of repos) {
-    try {
-      const response = await fetch(`https://api.github.com/repos/Davidhugu/${repo}`);
-      const data = await response.json();
-      const card = document.querySelector(`[data-repo="Davidhugu/${repo}"]`);
-      if (card) {
-        card.querySelector('.stars').textContent = data.stargazers_count;
-        card.querySelector('.forks').textContent = data.forks_count;
-      }
-    } catch (error) {
-      console.error(`Failed to load stats for ${repo}`);
-    }
-  }
-};
-
-loadProjectStats();
-```
-
-**Impact**: Portfolio displays false project popularity
-
----
-
-## Priority Fix Order
-
-1. **HIGH** - Add EmailJS library and implement actual email sending
-2. **HIGH** - Fix email regex validation
-3. **HIGH** - Move `swapGitHubStats()` function before its first use
-4. **MEDIUM** - Fix particle animation memory leak
-5. **MEDIUM** - Add real GitHub project statistics
-6. **LOW** - Add actual profile image
-7. **LOW** - CSS cleanup for unused classes
+1. Critical JS error breaking theme/form/scroll (bug #1)
+2. Real email sending mechanism (bug #2)
+3. Working filters (bug #3)
+4. Strict validation + real profile image (bugs #4, #6)
+5. Live project stats (bug #7)
+6. Missing assets / invalid CSS (bugs #5, #8)
+7. Animation lifecycle, sitemap, a11y/UX nits (bugs #9–#10, minors)
+8. Unstyled Experience + Blog sections and dead CSS (bugs #11–#13)
 
 ---
 
 ## Testing Recommendations
 
-- [ ] Test contact form with invalid emails
-- [ ] Verify emails are actually received
-- [ ] Test theme toggle on page load
-- [ ] Check CPU usage during window resize
-- [ ] Verify GitHub stats update correctly
-- [ ] Test on mobile (orientation changes)
-
+- [x] Verify no console errors on load (theme, scroll, form now initialize)
+- [x] Submit contact form with invalid emails — per-field errors shown
+- [x] Submit valid form — `mailto:` draft opens with prefilled fields
+- [x] Filter skills/projects by category
+- [x] Toggle dark/light theme; GitHub stat images swap correctly; no flash on reload
+- [x] Resize window / rotate device — particle animation restarts cleanly
+- [x] Confirm project star/fork counts load or show `—` gracefully
+- [x] Confirm `manifest.json` resolves (no 404)

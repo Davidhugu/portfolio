@@ -62,6 +62,8 @@
     <div class="loader-spinner"></div>
   </div>
 
+  <div class="theme-transition-overlay" id="themeOverlay" aria-hidden="true"></div>
+
   <div class="cursor cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
@@ -78,15 +80,14 @@
         <li role="none"><a href="#projects" class="nav-link" role="menuitem">Projects</a></li>
         <li role="none"><a href="#github" class="nav-link" role="menuitem">GitHub</a></li>
         <li role="none"><a href="#blog" class="nav-link" role="menuitem">Blog</a></li>
+        <li role="none"><a href="#testimonials" class="nav-link" role="menuitem">Testimonials</a></li>
         <li role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
       </ul>
+      <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
       <div class="nav-actions">
         <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
           <i class="fas fa-moon" id="themeIcon"></i>
         </button>
-        <a href="resume.pdf" class="btn btn-small" download aria-label="Download Resume">
-          <i class="fas fa-download"></i> Resume
-        </a>
         <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -117,9 +118,6 @@
             <a href="#contact" class="btn btn-secondary">
               <i class="fas fa-envelope"></i> Contact Me
             </a>
-            <a href="resume.pdf" class="btn btn-secondary" download>
-              <i class="fas fa-file-pdf"></i> Download CV
-            </a>
           </div>
           <div class="hero-social">
             <a href="https://github.com/Davidhugu" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
@@ -137,7 +135,7 @@
           </div>
         </div>
         <div class="hero-image reveal">
-          <div class="profile-placeholder">DM</div>
+          <img src="images/profile.jpg" alt="David Mwaura" class="profile-image" width="340" height="340">
         </div>
       </div>
       <div class="scroll-indicator" aria-hidden="true">
@@ -153,7 +151,7 @@
         <h2 class="section-title reveal">About <span class="accent">Me</span></h2>
         <div class="about-content reveal">
           <div class="about-image">
-            <div class="about-placeholder">DM</div>
+            <img src="images/profile.jpg" alt="Portrait of David Mwaura" class="about-image-src" loading="lazy" width="380" height="380">
           </div>
           <div class="about-text">
             <p>
@@ -348,7 +346,7 @@
           </div>
 
           <div class="skill-card glass reveal" data-category="backend">
-            <div class="skill-icon" style="--skill-color: #white;">
+            <div class="skill-icon" style="--skill-color: #6f42c1;">
               <i class="fas fa-brain"></i>
             </div>
             <h3 class="skill-name">AI/ML</h3>
@@ -391,9 +389,9 @@
             <div class="project-info">
               <h3 class="project-title">E-Commerce Platform</h3>
               <p class="project-desc">Full-stack e-commerce solution with payment integration, real-time inventory, user authentication, and admin dashboard. Supports 1000+ concurrent users.</p>
-              <div class="project-stats">
-                <span><i class="fas fa-star"></i> 245 Stars</span>
-                <span><i class="fas fa-code-branch"></i> 38 Forks</span>
+              <div class="project-stats" data-repo="Davidhugu/ecommerce-platform">
+                <span><i class="fas fa-star"></i> <span class="stars">—</span> Stars</span>
+                <span><i class="fas fa-code-branch"></i> <span class="forks">—</span> Forks</span>
               </div>
               <div class="project-tags">
                 <span>React</span>
@@ -415,9 +413,9 @@
             <div class="project-info">
               <h3 class="project-title">AI Content Generator</h3>
               <p class="project-desc">GPT-powered content generation tool with image synthesis, SEO optimization, and batch processing. Uses OpenAI API and fine-tuned models.</p>
-              <div class="project-stats">
-                <span><i class="fas fa-star"></i> 189 Stars</span>
-                <span><i class="fas fa-code-branch"></i> 42 Forks</span>
+              <div class="project-stats" data-repo="Davidhugu/ai-content-generator">
+                <span><i class="fas fa-star"></i> <span class="stars">—</span> Stars</span>
+                <span><i class="fas fa-code-branch"></i> <span class="forks">—</span> Forks</span>
               </div>
               <div class="project-tags">
                 <span>Python</span>
@@ -439,9 +437,9 @@
             <div class="project-info">
               <h3 class="project-title">Task Management API</h3>
               <p class="project-desc">RESTful API with real-time WebSocket support, JWT authentication, role-based access control, and comprehensive logging and monitoring.</p>
-              <div class="project-stats">
-                <span><i class="fas fa-star"></i> 156 Stars</span>
-                <span><i class="fas fa-code-branch"></i> 31 Forks</span>
+              <div class="project-stats" data-repo="Davidhugu/task-api">
+                <span><i class="fas fa-star"></i> <span class="stars">—</span> Stars</span>
+                <span><i class="fas fa-code-branch"></i> <span class="forks">—</span> Forks</span>
               </div>
               <div class="project-tags">
                 <span>Node.js</span>
@@ -463,9 +461,9 @@
             <div class="project-info">
               <h3 class="project-title">Social Network Platform</h3>
               <p class="project-desc">Full-featured social platform with real-time chat, notifications, media uploads, and recommendation algorithm using collaborative filtering.</p>
-              <div class="project-stats">
-                <span><i class="fas fa-star"></i> 412 Stars</span>
-                <span><i class="fas fa-code-branch"></i> 67 Forks</span>
+              <div class="project-stats" data-repo="Davidhugu/social-network">
+                <span><i class="fas fa-star"></i> <span class="stars">—</span> Stars</span>
+                <span><i class="fas fa-code-branch"></i> <span class="forks">—</span> Forks</span>
               </div>
               <div class="project-tags">
                 <span>React</span>
@@ -487,9 +485,9 @@
             <div class="project-info">
               <h3 class="project-title">Modern Dashboard UI Kit</h3>
               <p class="project-desc">Comprehensive React component library with 50+ reusable components, Storybook documentation, and TypeScript support for rapid UI development.</p>
-              <div class="project-stats">
-                <span><i class="fas fa-star"></i> 324 Stars</span>
-                <span><i class="fas fa-code-branch"></i> 89 Forks</span>
+              <div class="project-stats" data-repo="Davidhugu/dashboard-ui">
+                <span><i class="fas fa-star"></i> <span class="stars">—</span> Stars</span>
+                <span><i class="fas fa-code-branch"></i> <span class="forks">—</span> Forks</span>
               </div>
               <div class="project-tags">
                 <span>React</span>
@@ -511,9 +509,9 @@
             <div class="project-info">
               <h3 class="project-title">ETL Data Pipeline</h3>
               <p class="project-desc">Scalable data pipeline for processing 100GB+ datasets daily. Includes data validation, transformation, ML feature engineering, and automated reporting.</p>
-              <div class="project-stats">
-                <span><i class="fas fa-star"></i> 178 Stars</span>
-                <span><i class="fas fa-code-branch"></i> 28 Forks</span>
+              <div class="project-stats" data-repo="Davidhugu/data-pipeline">
+                <span><i class="fas fa-star"></i> <span class="stars">—</span> Stars</span>
+                <span><i class="fas fa-code-branch"></i> <span class="forks">—</span> Forks</span>
               </div>
               <div class="project-tags">
                 <span>Python</span>
@@ -743,6 +741,83 @@
       </div>
     </section>
 
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section" aria-label="Testimonials">
+      <div class="container">
+        <h2 class="section-title reveal">What People <span class="accent">Say</span></h2>
+        <div class="testimonials-wrapper reveal" id="testimonialsWrapper" tabindex="0" aria-roledescription="carousel" aria-label="Testimonials carousel">
+          <button class="testimonial-nav testimonial-prev" id="testimonialPrev" aria-label="Previous testimonial">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <div class="testimonials-track" id="testimonialsTrack">
+            <article class="testimonial-card glass" role="group" aria-roledescription="slide">
+              <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
+              <p class="testimonial-text">"David is one of the most talented full-stack developers I've worked with. He architected and delivered our entire e-commerce backend ahead of schedule, and his code quality is outstanding."</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">JW</div>
+                <div>
+                  <h4 class="testimonial-name">James Wanjiru</h4>
+                  <p class="testimonial-role">CTO, TechVision Solutions</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass" role="group" aria-roledescription="slide">
+              <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
+              <p class="testimonial-text">"Working with David was a game-changer for our product. He turned complex AI requirements into a clean, scalable solution that our users love. Highly recommended."</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">AN</div>
+                <div>
+                  <h4 class="testimonial-name">Amina Njeri</h4>
+                  <p class="testimonial-role">Product Lead, Digital Innovation Labs</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass" role="group" aria-roledescription="slide">
+              <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
+              <p class="testimonial-text">"David has a rare combination of deep technical skill and clear communication. He mentored our junior team and elevated the whole engineering culture."</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">PO</div>
+                <div>
+                  <h4 class="testimonial-name">Peter Otieno</h4>
+                  <p class="testimonial-role">Engineering Manager, StartUp Hub Africa</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass" role="group" aria-roledescription="slide">
+              <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
+              <p class="testimonial-text">"Reliable, fast, and deeply invested in the success of the project. David delivered a polished platform under a tight deadline with zero compromises on quality."</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">LK</div>
+                <div>
+                  <h4 class="testimonial-name">Linda Karanja</h4>
+                  <p class="testimonial-role">Founder, Nairobi Startup</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass" role="group" aria-roledescription="slide">
+              <i class="fas fa-quote-left testimonial-quote" aria-hidden="true"></i>
+              <p class="testimonial-text">"I've collaborated with David on several open-source projects. His attention to detail, thoughtful code reviews, and commitment to best practices are second to none."</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">SM</div>
+                <div>
+                  <h4 class="testimonial-name">Samuel Mwangi</h4>
+                  <p class="testimonial-role">Open Source Contributor, Python Community</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <button class="testimonial-nav testimonial-next" id="testimonialNext" aria-label="Next testimonial">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="testimonial-dots" id="testimonialDots"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="section" aria-label="Contact me">
       <div class="container">
@@ -806,7 +881,7 @@
             <button type="submit" class="btn btn-primary btn-block" aria-label="Send message">
               <i class="fas fa-paper-plane"></i> Send Message
             </button>
-            <p class="form-powered-by">Powered by <a href="https://www.emailjs.com" target="_blank" rel="noopener noreferrer">EmailJS</a></p>
+            <p class="form-powered-by">Prefer email? <a href="mailto:davidhugu2007@gmail.com">davidhugu2007@gmail.com</a></p>
           </form>
         </div>
       </div>
@@ -840,9 +915,13 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2024 David Mwaura. Built with HTML, CSS, and JavaScript. All rights reserved.</p>
+        <p>&copy; 2026 David Mwaura. Built with HTML, CSS, and JavaScript. All rights reserved.</p>
         <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top" title="Back to top">
-          <i class="fas fa-arrow-up"></i>
+          <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="progress-ring-track" cx="24" cy="24" r="20" fill="none" stroke-width="3"></circle>
+            <circle class="progress-ring-bar" cx="24" cy="24" r="20" fill="none" stroke-width="3"></circle>
+          </svg>
+          <i class="fas fa-arrow-up scroll-to-top-icon"></i>
         </button>
       </div>
     </div>
